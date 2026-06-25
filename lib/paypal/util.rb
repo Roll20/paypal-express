@@ -1,9 +1,11 @@
+require "bigdecimal"
+
 module Paypal
   module Util
 
     def self.formatted_amount(x)
       # Thanks @nahi ;)
-      sprintf "%0.2f", BigDecimal.new(x.to_s).truncate(2)
+      sprintf "%0.2f", BigDecimal(x.to_s).truncate(2)
     end
 
     def self.to_numeric(x)
